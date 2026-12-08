@@ -1,3 +1,5 @@
+## Developed by :  Nirmal.M
+## Reg : 212225040282
 # 3b.CREATION FOR CHAT USING TCP SOCKETS
 ## AIM
 To write a python program for creating Chat using TCP Sockets Links.
@@ -8,38 +10,50 @@ To write a python program for creating Chat using TCP Sockets Links.
  server
 4. Send and receive the message using the send function in socket.
 ## PROGRAM
-### sever side
+## server.py
 ```
-import socket 
-s=socket.socket() 
-s.bind(('localhost',8000)) 
-s.listen(5) 
-c,addr=s.accept() 
-while True: 
-            ClientMessage=c.recv(1024).decode() 
-            print("Client > ",ClientMessage) 
-            msg=input("Server > ") 
-            c.send(msg.encode())
+import socket
+
+s = socket.socket()
+
+s.bind(('localhost', 8001))
+
+s.listen(5)
+
+print("Server is waiting for connection...")
+
+conn, addr = s.accept()
+
+print("Connected with", addr)
+
+data = conn.recv(1024).decode()
+
+print("Client says:", data)
+
+conn.send("Hello Client".encode())
+
+conn.close()
+s.close()
 ```
-### client side
+## Client.py
 ```
-import socket 
-s=socket.socket() 
-s.connect(('localhost',8000)) 
-while True: 
-    msg=input("Client > ") 
-    s.send(msg.encode()) 
-    print("Server > ",s.recv(1024).decode())
+import socket
+
+s = socket.socket()
+
+s.connect(('localhost', 8001))
+
+print("Connected to server")
+
+s.send("Hello Server".encode())
+
+data = s.recv(1024).decode()
+
+print("Server says:", data)
+
+s.close()
 ```
-## OUPUT
-
-### sever side
-
-<img width="834" height="475" alt="image" src="https://github.com/user-attachments/assets/f33b2212-5e68-4b6b-9351-13492bb002e7" />
-
-### client side
-
-<img width="832" height="467" alt="image" src="https://github.com/user-attachments/assets/3fe2abcd-37fa-45e1-9a90-ec5860a903c4" />
+<img width="1920" height="1080" alt="Screenshot (15)" src="https://github.com/user-attachments/assets/6ad392ee-cad4-4eb8-9cf8-67aa0e7207b2" />
 
 ## RESULT
 Thus, the python program for creating Chat using TCP Sockets Links was successfully 
